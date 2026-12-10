@@ -161,6 +161,20 @@
   max-width: 100%;
 }
 
+/* Radar plot and IVI bar chart side by side; wraps to stacked on narrow screens. */
+.importance-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 2rem;
+  max-width: 100%;
+}
+
+.ivi-plot {
+  max-width: 100%;
+}
+
 .radar-legend {
   display: flex;
   flex-wrap: wrap;

@@ -232,6 +232,7 @@ speciesImportance = {
       frequency: (100 * row.stations.size) / stationCount,
       density: (100 * row.n) / totalTrees,
     }))
+    .map((row) => ({ ...row, ivi: row.dominance + row.frequency + row.density }))
     .sort((a, b) => b.dominance - a.dominance);
 }
 ```
@@ -278,7 +279,12 @@ speciesImportance = {
     return html`<p class="sector-hint">No sector selected yet.</p>`;
   }
 
-  const size = Math.min(560, Math.max(300, width - 20));
+  // Side by side on wide screens (radar left, IVI bars right); stacked otherwise.
+  const sideBySide = width >= 760;
+  const size = sideBySide
+    ? Math.min(560, Math.max(300, (width - 32) * 0.58))
+    : Math.min(560, Math.max(300, width - 20));
+  const barWidth = sideBySide ? Math.max(260, width - 32 - size) : Math.max(280, width - 20);
   const margin = Math.max(52, Math.min(78, size * 0.14));
   const domain = 1.5;
   const axes = [
@@ -366,6 +372,29 @@ speciesImportance = {
     ],
   });
 
+  const iviPlot = Plot.plot({
+    width: barWidth,
+    height: Math.max(160, Math.min(size, 60 + 44 * speciesImportance.length)),
+    marginLeft: 150,
+    marginRight: 40,
+    x: { domain: [0, 300], label: "Importance value index (max 300)", grid: true },
+    y: { label: null, domain: [...speciesImportance].sort((a, b) => b.ivi - a.ivi).map((d) => d.species) },
+    color: { domain: colorDomain, range: colorDomain.map((d) => speciesColor(d)) },
+    marks: [
+      Plot.barX(speciesImportance, { x: "ivi", y: "species", fill: "species" }),
+      Plot.text(speciesImportance, {
+        x: "ivi",
+        y: "species",
+        text: (d) => d.ivi.toFixed(0),
+        textAnchor: "start",
+        dx: 4,
+        fontSize: 11,
+        fill: "#444",
+      }),
+      Plot.ruleX([0]),
+    ],
+  });
+
   const legend = speciesImportance
     .map(
       (d) =>
@@ -376,9 +405,12 @@ speciesImportance = {
     .join("");
 
   return html`<div class="radar-block">
-    <div class="radar-plot">${plot}</div>
+    <div class="importance-row">
+      <div class="radar-plot">${plot}</div>
+      <div class="ivi-plot">${iviPlot}</div>
+    </div>
     <div class="radar-legend">${legend}</div>
-    <p class="radar-note">All axes are relative (%). Grid rings mark 25%, 50%, 75%, and 100%. Dominance is the share of summed DBH² (basal-area proxy), frequency is the share of stations where the species occurs, and density is the share of trees.</p>
+    <p class="radar-note">All axes are relative (%). Grid rings mark 25%, 50%, 75%, and 100%. Dominance is the share of summed DBH² (basal-area proxy), frequency is the share of stations where the species occurs, and density is the share of trees. The importance value index (IVI) at right is the sum of a species' three values, so it ranges from 0 to 300.</p>
   </div>`;
 }
 ```
