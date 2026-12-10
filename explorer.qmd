@@ -17,7 +17,7 @@ sectorsGeo = FileAttachment("data/placencia-sectors-map.geojson").json()
 ```{ojs}
 //| echo: false
 sectorLabels = ({upper: "Upper", lower: "Lower", "main creek": "Main Creek"})
-sectorColors = ({upper: "#2c7bb6", lower: "#d7191c", "main creek": "#1a9641"})
+sectorColors = ({upper: "#1e90ff", lower: "#ff3030", "main creek": "#22c55e"})
 speciesPalette = ["#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#e6ab02", "#a6761d"]
 speciesNames = [...new Set(trees.map((d) => d.species))].sort()
 // The three true mangroves take their common-name colors (white, red, black
@@ -78,11 +78,11 @@ sectorGeoLayer = {
   let activeRegion = null;
 
   function baseStyle(region) {
+    // No outline: sectors are shown by fill alone.
     return {
-      color: "#555",
+      stroke: false,
       fillColor: sectorColors[region] ?? "#ccc",
-      weight: 2,
-      fillOpacity: 0.45,
+      fillOpacity: activeRegion == null ? 0.6 : region === activeRegion ? 0.85 : 0.35,
     };
   }
 
@@ -92,10 +92,8 @@ sectorGeoLayer = {
       const region = feature.properties.region;
       lyr.bindTooltip(sectorLabels[region] ?? region, { sticky: true, direction: "top" });
       lyr.on({
-        mouseover: (e) => e.target.setStyle({ weight: 3, fillOpacity: 0.65 }),
-        mouseout: (e) => {
-          if (activeRegion !== region) e.target.setStyle(baseStyle(region));
-        },
+        mouseover: (e) => e.target.setStyle({ fillOpacity: 0.9 }),
+        mouseout: (e) => e.target.setStyle(baseStyle(region)),
         click: (e) => {
           activeRegion = region;
           mutable selectedSector = region;
@@ -117,9 +115,10 @@ sectorGeoLayer = {
   sectorGeoLayer.eachLayer((lyr) => {
     const region = lyr.feature.properties.region;
     const selected = region === selectedSector;
+    // Without outlines, selection shows as a stronger fill with the other
+    // sectors dimmed.
     lyr.setStyle({
-      weight: selected ? 4 : 2,
-      fillOpacity: selected ? 0.75 : 0.45,
+      fillOpacity: selectedSector == null ? 0.6 : selected ? 0.85 : 0.35,
     });
   });
 }

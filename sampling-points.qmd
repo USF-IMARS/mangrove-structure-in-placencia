@@ -20,7 +20,7 @@ trees = FileAttachment("data/dataset.json").json()
 ```{ojs}
 //| echo: false
 sectorLabels = ({upper: "Upper", lower: "Lower", "main creek": "Main Creek"})
-sectorColors = ({upper: "#2c7bb6", lower: "#d7191c", "main creek": "#1a9641"})
+sectorColors = ({upper: "#1e90ff", lower: "#ff3030", "main creek": "#22c55e"})
 ```
 
 ```{ojs}
