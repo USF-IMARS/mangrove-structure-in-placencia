@@ -7,6 +7,7 @@ project:
   resources:
   - static/img/scLogo.png
   - "static/img/Marine Research Logo Design.png"
+  - static/img/usf-cms-logo.png
   # data/*.json and data/placencia-sectors-map.geojson don't need to be listed
   # here: Quarto's OJS engine auto-detects FileAttachment() calls in {ojs}
   # cells and copies those paths to the output directory on its own.
@@ -44,6 +45,7 @@ website:
       <div class='footer-logos'>
         <img src='/static/img/scLogo.png' alt='Strong Coasts logo'>
         <img src='/static/img/Marine%20Research%20Logo%20Design.png' alt='USF Institute for Marine Remote Sensing'>
+        <img src='/static/img/usf-cms-logo.png' alt='University of South Florida College of Marine Science'>
       </div>
 format:
   html:
