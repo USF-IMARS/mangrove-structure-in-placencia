@@ -105,6 +105,10 @@ sectorGeoLayer = {
     },
   });
   layer.addTo(map);
+  // Open zoomed in on the middle of the sectors. At zoom 13 the north end of
+  // the upper sector and the south tip of the lower sector start just off
+  // screen; users can zoom out to see them.
+  map.setView(layer.getBounds().getCenter(), 13);
   return layer;
 }
 ```
