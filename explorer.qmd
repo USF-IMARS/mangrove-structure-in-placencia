@@ -20,7 +20,19 @@ sectorLabels = ({upper: "Upper", lower: "Lower", "main creek": "Main Creek"})
 sectorColors = ({upper: "#2c7bb6", lower: "#d7191c", "main creek": "#1a9641"})
 speciesPalette = ["#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#e6ab02", "#a6761d"]
 speciesNames = [...new Set(trees.map((d) => d.species))].sort()
-speciesColor = (species) => speciesPalette[speciesNames.indexOf(species) % speciesPalette.length]
+// The three true mangroves take their common-name colors (white, red, black
+// mangrove); white is drawn gray so it shows on the white background.
+fixedSpeciesColors = ({
+  "Laguncularia racemosa": "#9e9e9e",
+  "Rhizophora mangle": "#c62828",
+  "Avicennia germinans": "#212121",
+  "Conocarpus erectus": "#e6ab02",
+  "Acrostichum aureum": "#66a61e",
+  "Bourreria succulenta": "#7570b3",
+  "Sabal palmetto": "#a6761d",
+})
+speciesColor = (species) =>
+  fixedSpeciesColors[species] ?? speciesPalette[speciesNames.indexOf(species) % speciesPalette.length]
 ```
 
 ```{ojs}
