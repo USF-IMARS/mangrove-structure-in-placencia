@@ -18,6 +18,9 @@ sectorsGeo = FileAttachment("data/placencia-sectors-map.geojson").json()
 //| echo: false
 sectorLabels = ({upper: "Upper", lower: "Lower", "main creek": "Main Creek"})
 sectorColors = ({upper: "#1e90ff", lower: "#ff3030", "main creek": "#22c55e"})
+// Shared text size for every Sector Explorer plot (Plot's default is 10px).
+plotFontSize = 14
+plotStyle = ({ fontSize: `${plotFontSize}px` })
 speciesPalette = ["#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#e6ab02", "#a6761d"]
 speciesNames = [...new Set(trees.map((d) => d.species))].sort()
 // The three true mangroves take their common-name colors (white, red, black
@@ -159,7 +162,9 @@ sectorSpecies = speciesComposition.filter((d) => d.sector === selectedSector)
 selectedSector == null
   ? html`<p class="sector-hint">No sector selected yet.</p>`
   : Plot.plot({
-      marginLeft: 160,
+      style: plotStyle,
+      marginLeft: 200,
+      marginBottom: 44,
       width: Math.max(280, width - 20),
       x: { label: "Trees sampled" },
       y: { label: null },
@@ -247,6 +252,10 @@ speciesImportance = {
   ? html`<p class="sector-hint">No sector selected yet.</p>`
   : html`<div class="chart-row">${[
       Plot.plot({
+        style: plotStyle,
+        marginTop: 32,
+        marginLeft: 50,
+        marginBottom: 44,
         width: histWidth,
         x: { label: "Trees" },
         y: { label: "DBH (cm)" },
@@ -258,6 +267,10 @@ speciesImportance = {
         ],
       }),
       Plot.plot({
+        style: plotStyle,
+        marginTop: 32,
+        marginLeft: 50,
+        marginBottom: 44,
         width: histWidth,
         x: { label: "Trees" },
         y: { label: "Height (m)" },
@@ -288,7 +301,7 @@ speciesImportance = {
     : Math.min(560, Math.max(300, width - 20));
   // Leave slack beyond the 2rem gap so cell padding can't force a wrap.
   const barWidth = sideBySide ? Math.max(240, width - size - 64) : Math.max(280, width - 20);
-  const margin = Math.max(52, Math.min(78, size * 0.14));
+  const margin = Math.max(64, Math.min(84, size * 0.15));
   const domain = 1.5;
   const axes = [
     { key: "dominance", angle: Math.PI / 2 },
@@ -322,7 +335,7 @@ speciesImportance = {
     { axis: i, x: Math.cos(axis.angle), y: Math.sin(axis.angle) },
   ]);
   const pxPerUnit = (size - 2 * margin) / (2 * domain);
-  const lineGap = 18 / pxPerUnit;
+  const lineGap = (plotFontSize + 5) / pxPerUnit;
   const labels = [
     { x: 0, y: 1.2, text: "Relative dominance (%)", anchor: "middle" },
     { x: -0.98, y: -0.56 + lineGap / 2, text: "Relative", anchor: "end" },
@@ -333,6 +346,7 @@ speciesImportance = {
 
   const colorDomain = speciesImportance.map((d) => d.species);
   const plot = Plot.plot({
+    style: plotStyle,
     width: size,
     height: size,
     marginTop: margin,
@@ -353,7 +367,7 @@ speciesImportance = {
         y: "y",
         text: "text",
         textAnchor: "middle",
-        fontSize: 11,
+        fontSize: plotFontSize,
         fill: "#444",
       }),
       Plot.text(labels.filter((d) => d.anchor === "end"), {
@@ -361,7 +375,7 @@ speciesImportance = {
         y: "y",
         text: "text",
         textAnchor: "end",
-        fontSize: 11,
+        fontSize: plotFontSize,
         fill: "#444",
       }),
       Plot.text(labels.filter((d) => d.anchor === "start"), {
@@ -369,7 +383,7 @@ speciesImportance = {
         y: "y",
         text: "text",
         textAnchor: "start",
-        fontSize: 11,
+        fontSize: plotFontSize,
         fill: "#444",
       }),
     ],
@@ -378,8 +392,10 @@ speciesImportance = {
   const iviPlot = Plot.plot({
     width: barWidth,
     height: Math.max(160, Math.min(size, 60 + 44 * speciesImportance.length)),
-    marginLeft: 150,
-    marginRight: 40,
+    style: plotStyle,
+    marginLeft: 190,
+    marginRight: 48,
+    marginBottom: 44,
     x: { domain: [0, 300], label: "Importance value index (max 300)", grid: true },
     y: { label: null, domain: [...speciesImportance].sort((a, b) => b.ivi - a.ivi).map((d) => d.species) },
     color: { domain: colorDomain, range: colorDomain.map((d) => speciesColor(d)) },
@@ -391,7 +407,7 @@ speciesImportance = {
         text: (d) => d.ivi.toFixed(0),
         textAnchor: "start",
         dx: 4,
-        fontSize: 11,
+        fontSize: plotFontSize,
         fill: "#444",
       }),
       Plot.ruleX([0]),
