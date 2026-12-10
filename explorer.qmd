@@ -164,11 +164,15 @@ selectedSector == null
       width: Math.max(280, width - 20),
       x: { label: "Trees sampled" },
       y: { label: null },
+      color: {
+        domain: sectorSpecies.map((d) => d.species),
+        range: sectorSpecies.map((d) => speciesColor(d.species)),
+      },
       marks: [
         Plot.barX(sectorSpecies, {
           x: "n_trees",
           y: "species",
-          fill: sectorColors[selectedSector] ?? "#888",
+          fill: "species",
           sort: { y: "-x" },
         }),
       ],
