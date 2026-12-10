@@ -185,6 +185,21 @@ sectorTrees = trees.filter((d) => d.sector === selectedSector)
 ```{ojs}
 //| echo: false
 //| output: false
+// Lighten (amount > 0, toward white) or darken (amount < 0, toward black) a
+// hex color, so the two histograms get distinct shades of the sector's map color.
+shadeColor = (hex, amount) => {
+  const target = amount > 0 ? 255 : 0;
+  const t = Math.abs(amount);
+  const channels = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return "#" + channels
+    .map((c) => Math.round(c + (target - c) * t).toString(16).padStart(2, "0"))
+    .join("");
+}
+```
+
+```{ojs}
+//| echo: false
+//| output: false
 speciesImportance = {
   if (selectedSector == null) return [];
   const sectorTreeRows = trees.filter((d) => d.sector === selectedSector);
@@ -226,23 +241,23 @@ speciesImportance = {
   : html`<div class="chart-row">${[
       Plot.plot({
         width: histWidth,
-        x: { label: "DBH (cm)" },
-        y: { label: "Trees" },
+        x: { label: "Trees" },
+        y: { label: "DBH (cm)" },
         marks: [
-          Plot.rectY(
+          Plot.rectX(
             sectorTrees,
-            Plot.binX({ y: "count" }, { x: "dbh_cm", fill: sectorColors[selectedSector] ?? "#888" })
+            Plot.binY({ x: "count" }, { y: "dbh_cm", fill: shadeColor(sectorColors[selectedSector] ?? "#888888", -0.25) })
           ),
         ],
       }),
       Plot.plot({
         width: histWidth,
-        x: { label: "Height (m)" },
-        y: { label: "Trees" },
+        x: { label: "Trees" },
+        y: { label: "Height (m)" },
         marks: [
-          Plot.rectY(
+          Plot.rectX(
             sectorTrees,
-            Plot.binX({ y: "count" }, { x: "height_m", fill: sectorColors[selectedSector] ?? "#888" })
+            Plot.binY({ x: "count" }, { y: "height_m", fill: shadeColor(sectorColors[selectedSector] ?? "#888888", 0.35) })
           ),
         ],
       }),
