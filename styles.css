@@ -19,8 +19,8 @@
 }
 
 #sector-map-legend {
-  font-size: 0.85rem;
-  color: #666;
+  font-size: 2.1rem;
+  color: #555;
   margin: -0.5rem 0 1rem;
 }
 
@@ -161,13 +161,41 @@
   max-width: 100%;
 }
 
+/* Radar plot and IVI bar chart side by side; wraps to stacked on narrow screens. */
+.importance-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 2rem;
+  max-width: 100%;
+}
+
+/* Layout is chosen in explorer.qmd from the page width, not by wrapping. */
+.importance-row.side-by-side {
+  flex-wrap: nowrap;
+}
+
+.importance-row.stacked {
+  flex-direction: column;
+}
+
+.importance-row > * {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.ivi-plot {
+  max-width: 100%;
+}
+
 .radar-legend {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.35rem 1rem;
   max-width: 760px;
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   color: #444;
 }
 
@@ -203,6 +231,19 @@
   width: max-content;
   margin-left: auto;
   margin-right: auto;
+}
+
+/* The footer's left and right columns are unused (Quarto fills them with a
+   &nbsp;), so hide them and let the center column holding the logos take the
+   full width instead of a third of it. Remove this if page-footer gets left
+   or right content in _quarto.yml. */
+.nav-footer-left,
+.nav-footer-right {
+  display: none;
+}
+
+.nav-footer .nav-footer-center {
+  flex: 1 1 100%;
 }
 
 .footer-logos {
