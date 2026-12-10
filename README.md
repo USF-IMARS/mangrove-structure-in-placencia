@@ -16,3 +16,10 @@ rendered yet in the current session triggers one of these re-renders on demand, 
 resulting live-reload can race with (and cancel) the in-flight navigation — clicking a nav link
 can land you back on the page you clicked from. `--render all` fully renders every page up front,
 so there's nothing left to render on demand and no race.
+
+## Deploying
+
+`make deploy` renders the full site and pushes it to the `gh-pages` branch
+(`quarto publish gh-pages --no-prompt --no-browser`). Stop any running `quarto preview`
+first: both re-download the field data before rendering and can corrupt each other's
+copy of the spreadsheet. `make publish` does the same but asks for confirmation first.
