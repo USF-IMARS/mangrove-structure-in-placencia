@@ -44,8 +44,8 @@ website:
     center: |
       <div class='footer-logos'>
         <img src='/static/img/scLogo.png' alt='Strong Coasts logo'>
-        <img src='/static/img/Marine%20Research%20Logo%20Design.png' alt='USF Institute for Marine Remote Sensing'>
         <img src='/static/img/usf-cms-logo.png' alt='University of South Florida College of Marine Science'>
+        <img src='/static/img/Marine%20Research%20Logo%20Design.png' alt='USF Institute for Marine Remote Sensing'>
       </div>
 format:
   html:
