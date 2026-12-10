@@ -207,7 +207,6 @@ shadeColor = (hex, amount) => {
 speciesImportance = {
   if (selectedSector == null) return [];
   const sectorTreeRows = trees.filter((d) => d.sector === selectedSector);
-  const stationCount = new Set(sectorTreeRows.map((d) => d.station_id)).size;
   const totalTrees = sectorTreeRows.length;
   const totalBasalArea = sectorTreeRows.reduce((sum, d) => sum + d.dbh_cm ** 2, 0);
 
@@ -225,11 +224,15 @@ speciesImportance = {
     bySpecies.set(tree.species, row);
   }
 
+  // Textbook relative frequency: each species' station occurrences as a share
+  // of all species' occurrences, so it sums to 100 like dominance and density.
+  const totalOccurrences = [...bySpecies.values()].reduce((sum, row) => sum + row.stations.size, 0);
+
   return [...bySpecies.values()]
     .map((row) => ({
       species: row.species,
       dominance: (100 * row.basalArea) / totalBasalArea,
-      frequency: (100 * row.stations.size) / stationCount,
+      frequency: (100 * row.stations.size) / totalOccurrences,
       density: (100 * row.n) / totalTrees,
     }))
     .map((row) => ({ ...row, ivi: row.dominance + row.frequency + row.density }))
@@ -284,7 +287,8 @@ speciesImportance = {
   const size = sideBySide
     ? Math.min(560, Math.max(300, (width - 32) * 0.58))
     : Math.min(560, Math.max(300, width - 20));
-  const barWidth = sideBySide ? Math.max(260, width - 32 - size) : Math.max(280, width - 20);
+  // Leave slack beyond the 2rem gap so cell padding can't force a wrap.
+  const barWidth = sideBySide ? Math.max(240, width - size - 64) : Math.max(280, width - 20);
   const margin = Math.max(52, Math.min(78, size * 0.14));
   const domain = 1.5;
   const axes = [
@@ -405,12 +409,12 @@ speciesImportance = {
     .join("");
 
   return html`<div class="radar-block">
-    <div class="importance-row">
+    <div class="importance-row ${sideBySide ? "side-by-side" : "stacked"}">
       <div class="radar-plot">${plot}</div>
       <div class="ivi-plot">${iviPlot}</div>
     </div>
     <div class="radar-legend">${legend}</div>
-    <p class="radar-note">All axes are relative (%). Grid rings mark 25%, 50%, 75%, and 100%. Dominance is the share of summed DBH² (basal-area proxy), frequency is the share of stations where the species occurs, and density is the share of trees. The importance value index (IVI) at right is the sum of a species' three values, so it ranges from 0 to 300.</p>
+    <p class="radar-note">All axes are relative (%). Grid rings mark 25%, 50%, 75%, and 100%. Dominance is the share of summed DBH² (basal-area proxy), frequency is the species' share of all species occurrences across the sector's stations, and density is the share of trees. Each axis sums to 100% across species. The importance value index (IVI) at right is the sum of a species' three values: it ranges from 0 to 300, and the sector's species together total 300.</p>
   </div>`;
 }
 ```

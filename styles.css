@@ -171,6 +171,20 @@
   max-width: 100%;
 }
 
+/* Layout is chosen in explorer.qmd from the page width, not by wrapping. */
+.importance-row.side-by-side {
+  flex-wrap: nowrap;
+}
+
+.importance-row.stacked {
+  flex-direction: column;
+}
+
+.importance-row > * {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
 .ivi-plot {
   max-width: 100%;
 }
