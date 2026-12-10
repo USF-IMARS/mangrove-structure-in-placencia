@@ -32,10 +32,10 @@ website:
             text: Satellite Mapping
       - text: Data Visualizations
         menu:
-          - href: explorer.qmd
-            text: Sector Explorer
           - href: sampling-points.qmd
             text: Sampling Points
+          - href: explorer.qmd
+            text: Sector Explorer
       - href: vignettes.qmd
         text: Vignettes
       - href: https://github.com/USF-IMaRS/mangrove-structure-in-placencia
