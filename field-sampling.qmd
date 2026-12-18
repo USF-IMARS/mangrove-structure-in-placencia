@@ -2,11 +2,19 @@
 title: "Field Sampling"
 ---
 
+::: {.callout-note}
+## Not yet published
+
+This page summarizes a manuscript in preparation that has not yet been peer reviewed. Methods may change before publication.
+
+Barón-Aguilar C., Araújo R.J., Rueda-Roa D., Di Geronimo S., Murray T., Franco A., Kilborn J., Parham-Garbutt A., Tellez M., Vernon M., Trotz M., Muller-Karger F.E. *Community-guided satellite mapping of mangrove extent and forest structure in the Placencia Lagoon, Belize.* Unpublished manuscript, in preparation.
+:::
+
 The structural dataset behind this site (`Placencia_mangroves_2025.xlsx`) is collected by hand in the field, tree by tree, across three lagoon sectors — **upper**, **lower**, and **main creek** — plus a handful of offshore caye sites not yet shown on the [Sector Explorer](explorer.qmd) map.
 
 ## Data source
 
-Field data are maintained in [Placencia_mangroves_2025.xlsx](https://docs.google.com/spreadsheets/d/14LuCtodKnOIlNhZ7m3mE5Six7Qu6T-Sr/edit?usp=sharing) on Google Drive. A local copy is fetched automatically before each site build; you can also [download the spreadsheet directly](https://docs.google.com/spreadsheets/d/14LuCtodKnOIlNhZ7m3mE5Six7Qu6T-Sr/export?format=xlsx).
+Field data are maintained in [Placencia_mangroves_2025.xlsx](https://docs.google.com/spreadsheets/d/14LuCtodKnOIlNhZ7m3mE5Six7Qu6T-Sr/edit?usp=sharing) on Google Drive. 
 
 ## What's recorded per tree
 
@@ -18,8 +26,38 @@ For each sampled tree, the dataset records:
 - **Lagoon position**: upper/lower/main creek sector, and east/west bank.
 - **Aboveground and belowground biomass per tree**, calculated from the measurements above.
 
-Trees are grouped by station, with a `quarternumber` and `dist` (distance) field indicating multiple trees measured outward from each station's reference point — consistent with a transect- or quadrant-based sampling design radiating from fixed field stations.
+Trees are grouped by station. Each station has four trees, one per quarter (`quarternumber`), with each tree's distance from the station's center point (`dist`). See the methodology below.
 
 ## Methodology
 
-The specific field protocol (plot/transect layout, DBH measurement height, biomass allometric equations used, sampling dates, and personnel) is maintained by the field team and not yet written up here. **This section is a placeholder** — if you're on the field team, replace it with the actual methodology, or open an issue/PR against the [source repository](https://github.com/USF-IMaRS/mangrove-structure-in-placencia).
+### Survey
+
+- **When:** June 19–25, 2025, with local boat captains, tour guides, and practitioners from four villages around the lagoon.
+- **Where:** 57 stations around Placencia Lagoon and its main creeks. Stations were chosen in the field at accessible, representative stands, because access made it impossible to fix locations in advance.
+- **Design:** sampling was stratified by the lagoon's two dominant mangrove growth forms. **Fringe** stands line the shorelines. **Scrub** (dwarf) stands are permanently stunted. Mature scrub trees were told apart from young fringe trees by their many-stemmed, shrubby shape rather than by height.
+- **Trees measured:** 228 in total (180 fringe, 48 scrub).
+
+### Point-centered quarter method
+
+At each station, the area around a center point was split into four 90° quarters, with one axis perpendicular to the nearest shoreline. In each quarter, the tree nearest the center point was measured:
+
+- **Distance** from the center point, with a laser distance meter.
+- **Species.**
+- **Height,** with an optical rangefinder.
+- **Trunk diameter (DBH),** with a diameter tape, at 130 cm above the ground, or just above the highest aerial root when roots reach above that height. Scrub trees, which are usually shorter than 130 cm, were measured just above the highest aerial root.
+
+### Lagoon sectors
+
+- **Upper lagoon:** stations 1–17, the northern and central lagoon. Its southern boundary is at Cocoplum, just north of the lagoon's narrowest point.
+- **Lower lagoon:** stations 18–41, the southern basin near Placencia Village.
+- **Main creeks:** stations 42–57, around Mango Creek and Flour Camp, two of the main watersheds draining into the lagoon.
+
+Big Creek, which drains just south of the peninsula, was not surveyed.
+
+### Biomass
+
+Biomass per tree is the sum of aboveground and belowground biomass, both estimated from DBH:
+
+- **Aboveground, mangroves:** species-specific equations from Smith & Whelan (2006) for *Rhizophora mangle*, *Avicennia germinans*, and *Laguncularia racemosa*.
+- **Aboveground, buttonwood:** *Conocarpus erectus* has no species-specific equation, so the general equation for the Americas (Chave et al. 2005) was used, with the species' wood density.
+- **Belowground:** the general mangrove equation of Komiyama et al. (2005), with species wood densities from the Global Wood Density Database (Zanne et al. 2009).
