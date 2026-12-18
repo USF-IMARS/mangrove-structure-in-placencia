@@ -7,7 +7,7 @@ title: "Satellite Mapping"
 
 This page summarizes a manuscript in preparation that has not yet been peer reviewed. Figures and methods may change before publication.
 
-Baron-Aguilar C., Araújo R.J., Rueda-Roa D., Di Geronimo S., Murray T., Franco A., Kilborn J., Parham-Garbutt A., Tellez M., Vernon M., Trotz M., Muller-Karger F.E. *Community-guided satellite mapping of mangrove extent and forest structure in the Placencia Lagoon, Belize.* Unpublished manuscript, in preparation.
+Barón-Aguilar C., Araújo R.J., Rueda-Roa D., Di Geronimo S., Murray T., Franco A., Kilborn J., Parham-Garbutt A., Tellez M., Vernon M., Trotz M., Muller-Karger F.E. *Community-guided satellite mapping of mangrove extent and forest structure in the Placencia Lagoon, Belize.* Unpublished manuscript, in preparation.
 :::
 
 The mangrove extent behind this site was mapped from satellite imagery together with people who live and work around Placencia Lagoon. Researchers made one map using satellite imagery alone, then a second, **co-produced** map using ground-truth points gathered with boat captains, tour guides, and local organizations. The co-produced map was substantially more accurate. It puts mangrove cover around the lagoon at about **12.8 km²**, far less than earlier national and global estimates for the same area.
