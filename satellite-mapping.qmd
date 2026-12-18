@@ -2,12 +2,69 @@
 title: "Satellite Mapping"
 ---
 
-The lagoon sector boundaries shown on this site's maps — **upper**, **lower**, and **main creek** — come from a mangrove extent polygon layer maintained separately from the field structural data, reflecting this project's connection to the [USF Institute for Marine Remote Sensing (IMaRS)](https://imars.usf.edu/).
+::: {.callout-note}
+## Not yet published
+
+This page summarizes a manuscript in preparation that has not yet been peer reviewed. Figures and methods may change before publication.
+
+Baron-Aguilar C., Araújo R.J., Rueda-Roa D., Di Geronimo S., Murray T., Franco A., Kilborn J., Parham-Garbutt A., Tellez M., Vernon M., Trotz M., Muller-Karger F.E. *Community-guided satellite mapping of mangrove extent and forest structure in the Placencia Lagoon, Belize.* Unpublished manuscript, in preparation.
+:::
+
+The mangrove extent behind this site was mapped from satellite imagery together with people who live and work around Placencia Lagoon. Researchers made one map using satellite imagery alone, then a second, **co-produced** map using ground-truth points gathered with boat captains, tour guides, and local organizations. The co-produced map was substantially more accurate. It puts mangrove cover around the lagoon at about **12.8 km²**, far less than earlier national and global estimates for the same area.
+
+## Imagery
+
+- **Satellite:** Sentinel-2 (10 m pixels), Harmonized Level-2A surface reflectance, accessed through Google Earth Engine.
+- **Scenes:** six cloud-free images from the 2025 dry season (March–May), all from tile 16QCD.
+- **Bands:** blue, green, red, red-edge (bands 5, 6, 7 and 8A), near-infrared (band 8), and shortwave infrared (bands 11 and 12). The 20 m bands were resampled to 10 m.
+- **Vegetation mask:** pixels with NDVI below 0.3 (water and bare soil) were excluded before classification.
+
+## Classification
+
+Each scene was classified pixel by pixel as mangrove or non-mangrove with a support vector machine (radial-basis-function kernel). The six results were then combined: a pixel counts as mangrove only if at least four of the six scenes classified it that way.
+
+The two maps differ only in their training data:
+
+- **Image-based model:** reference points picked by eye from very-high-resolution (sub-meter) Pleiades imagery.
+- **Co-produced model:** points collected with community members in three stages between February 2024 and June 2025:
+  1. **Field campaigns:** campaigns around the lagoon, staffed by residents of four local villages, recorded mangrove presence and absence with GPS.
+  2. **Absence points from imagery:** a local tour guide helped interpret non-mangrove points from imagery in areas the field team couldn't reach.
+  3. **Map reviews:** nine people who live and work around the lagoon reviewed draft maps and flagged misclassified areas. The team then revisited those areas, using drone video where they couldn't be reached by boat or on foot.
+
+  After removing duplicates within the same pixel, the final model was trained on 86 presence and 141 absence points.
+
+## Accuracy
+
+Both maps were checked against the same held-back 30% of the field points. Because the reference set has more non-mangrove than mangrove points, the study leads with the Matthews correlation coefficient (MCC), which stays reliable when classes are unbalanced.
+
+| Metric | Image-based | Co-produced |
+|---|---|---|
+| Matthews correlation coefficient | 0.58 | **0.81** |
+| Balanced accuracy | 79.6% | **91.1%** |
+| Overall accuracy | 75.4% | **91.2%** |
+| Sensitivity (mangrove found) | **95.2%** | 90.5% |
+| Specificity (non-mangrove found) | 63.8% | **91.6%** |
+| Precision (mangrove) | 60.6% | **86.4%** |
+
+The image-based model found nearly all mangrove but also labeled a lot of other vegetation as mangrove, which is why its precision and specificity are low. Community knowledge mattered most in exactly those places: littoral forest, transitional vegetation, and other areas that look like mangrove from above.
+
+## How much mangrove?
+
+| Source | Resolution | Mangrove area in the study area (km²) |
+|---|---|---|
+| Cherrington et al. (2020) | 30 m | 16.9 |
+| Cissell et al. (2021) | 10 m | 23.2 |
+| Global Mangrove Watch (Bunting et al. 2022) | 10 m | 22.1 |
+| Global Mangrove Watch, 2025 release | 10 m | 18.3 |
+| This study, image-based (2025) | 10 m | 24.6 |
+| **This study, co-produced (2025)** | 10 m | **12.8** |
+
+The study attributes most of the gap to adjacent vegetation being counted as mangrove in coarser or less locally informed products, especially around transitional vegetation, small mangrove-ringed ponds, and patchy stands. For comparison, the six individual scenes in the co-produced workflow averaged 14.3 ± 1 km² before they were combined. Most of the mapped mangrove lies along the lagoon's western shore, especially in the lower lagoon and around the main creeks. The Placencia Peninsula side has narrower, more fragmented stands.
+
+## Limits
+
+Sentinel-2's broad spectral bands and 10–20 m pixels can't reliably tell mangrove species apart. Species composition on this site therefore comes from the [field measurements](field-sampling.qmd), not from the satellite map.
 
 ## From extent polygons to the site's map
 
-The source layer (`data/placencia-sectors.geojson`) contains 1,115 small mangrove-extent polygons, each tagged with a `region`. Before each site build, `R/prepare_sector_map.R` dissolves those polygons into the three named sectors and reprojects them from UTM zone 16N to WGS84 for the web map (`data/placencia-sectors-map.geojson`).
-
-## Methodology
-
-How the source extent polygons themselves were produced — imagery source, classification or digitization method, and validation — is maintained by the remote sensing team and not yet written up here. **This section is a placeholder** — if you're on the remote sensing team, replace it with the actual methodology, or open an issue/PR against the [source repository](https://github.com/USF-IMaRS/mangrove-structure-in-placencia).
+The sector polygons on this site's maps come from a mangrove-extent layer (`data/placencia-sectors.geojson`) of 1,115 small polygons, each tagged with its lagoon sector (`region`). Before each site build, [`R/prepare_sector_map.R`](https://github.com/USF-IMaRS/mangrove-structure-in-placencia/blob/main/R/prepare_sector_map.R) merges those polygons into the three named sectors (**upper**, **lower**, and **main creek**). It also reprojects them from UTM zone 16N to WGS84 for the web map (`data/placencia-sectors-map.geojson`).
