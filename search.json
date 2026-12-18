@@ -63,6 +63,13 @@
     "text": "Where to start\n\nSector Explorer — start here. Click a lagoon sector on the map to see its species mix, trunk diameter (DBH) and height distributions, and underlying tree-level data.\nSampling Points — a station-by-station view of total biomass sampled in the field.\nField Sampling and Satellite Mapping — background on how the field and mapping data were collected.\nVignettes — short, researcher-contributed explorations of the data."
   },
   {
+    "objectID": "index.html#how-to-cite",
+    "href": "index.html#how-to-cite",
+    "title": "Mangrove Structure in Placencia",
+    "section": "How to cite",
+    "text": "How to cite\nIf you use these data or this site, please cite the study they come from. It is a manuscript in preparation and has not yet been peer reviewed:\n\nBarón-Aguilar C., Araújo R.J., Rueda-Roa D., Di Geronimo S., Murray T., Franco A., Kilborn J., Parham-Garbutt A., Tellez M., Vernon M., Trotz M., Muller-Karger F.E. Community-guided satellite mapping of mangrove extent and forest structure in the Placencia Lagoon, Belize. Unpublished manuscript, in preparation.\n\nTo cite this website:\n\nUSF Institute for Marine Remote Sensing (IMaRS). (2026). Mangrove Structure in Placencia [Website]. https://usf-imars.github.io/mangrove-structure-in-placencia/"
+  },
+  {
     "objectID": "field-sampling.html",
     "href": "field-sampling.html",
     "title": "Field Sampling",
