@@ -25,7 +25,7 @@
     "href": "satellite-mapping.html",
     "title": "Satellite Mapping",
     "section": "",
-    "text": "NoteNot yet published\n\n\n\nThis page summarizes a manuscript in preparation that has not yet been peer reviewed. Figures and methods may change before publication.\nBarón-Aguilar C., Araújo R.J., Rueda-Roa D., Di Geronimo S., Murray T., Franco A., Kilborn J., Parham-Garbutt A., Tellez M., Vernon M., Trotz M., Muller-Karger F.E. Community-guided satellite mapping of mangrove extent and forest structure in the Placencia Lagoon, Belize. Unpublished manuscript, in preparation.\nThe mangrove extent behind this site was mapped from satellite imagery together with people who live and work around Placencia Lagoon. Researchers made one map using satellite imagery alone, then a second, co-produced map using ground-truth points gathered with boat captains, tour guides, and local organizations. The co-produced map was substantially more accurate. It puts mangrove cover around the lagoon at about 12.8 km², far less than earlier national and global estimates for the same area."
+    "text": "NoteNot yet published\n\n\n\nThis page summarizes a manuscript in preparation that has not yet been peer reviewed. Figures and methods may change before publication.\nBarón-Aguilar C., Araújo R.J., Rueda-Roa D., Di Geronimo S., Murray T., Franco A., Kilborn J., Parham-Garbutt A., Tellez M., Vernon M., Trotz M., Muller-Karger F.E. Community-guided satellite mapping of mangrove extent and forest structure in the Placencia Lagoon, Belize. Unpublished manuscript, in preparation.\nThe mangrove extent behind this site was mapped from satellite imagery together with people who live and work around Placencia Lagoon. Researchers made one map using satellite imagery alone, then a second, co-produced map using ground-truth points gathered with boat captains, tour guides, and local organizations."
   },
   {
     "objectID": "satellite-mapping.html#imagery",
@@ -39,28 +39,7 @@
     "href": "satellite-mapping.html#classification",
     "title": "Satellite Mapping",
     "section": "Classification",
-    "text": "Classification\nEach scene was classified pixel by pixel as mangrove or non-mangrove with a support vector machine (radial-basis-function kernel). The six results were then combined: a pixel counts as mangrove only if at least four of the six scenes classified it that way.\nThe two maps differ only in their training data:\n\nImage-based model: reference points picked by eye from very-high-resolution (sub-meter) Pleiades imagery.\nCo-produced model: points collected with community members in three stages between February 2024 and June 2025:\n\nField campaigns: campaigns around the lagoon, staffed by residents of four local villages, recorded mangrove presence and absence with GPS.\nAbsence points from imagery: a local tour guide helped interpret non-mangrove points from imagery in areas the field team couldn’t reach.\nMap reviews: nine people who live and work around the lagoon reviewed draft maps and flagged misclassified areas. The team then revisited those areas, using drone video where they couldn’t be reached by boat or on foot.\n\nAfter removing duplicates within the same pixel, the final model was trained on 86 presence and 141 absence points."
-  },
-  {
-    "objectID": "satellite-mapping.html#accuracy",
-    "href": "satellite-mapping.html#accuracy",
-    "title": "Satellite Mapping",
-    "section": "Accuracy",
-    "text": "Accuracy\nBoth maps were checked against the same held-back 30% of the field points. Because the reference set has more non-mangrove than mangrove points, the study leads with the Matthews correlation coefficient (MCC), which stays reliable when classes are unbalanced.\n\n\n\nMetric\nImage-based\nCo-produced\n\n\n\n\nMatthews correlation coefficient\n0.58\n0.81\n\n\nBalanced accuracy\n79.6%\n91.1%\n\n\nOverall accuracy\n75.4%\n91.2%\n\n\nSensitivity (mangrove found)\n95.2%\n90.5%\n\n\nSpecificity (non-mangrove found)\n63.8%\n91.6%\n\n\nPrecision (mangrove)\n60.6%\n86.4%\n\n\n\nThe image-based model found nearly all mangrove but also labeled a lot of other vegetation as mangrove, which is why its precision and specificity are low. Community knowledge mattered most in exactly those places: littoral forest, transitional vegetation, and other areas that look like mangrove from above."
-  },
-  {
-    "objectID": "satellite-mapping.html#how-much-mangrove",
-    "href": "satellite-mapping.html#how-much-mangrove",
-    "title": "Satellite Mapping",
-    "section": "How much mangrove?",
-    "text": "How much mangrove?\n\n\n\nSource\nResolution\nMangrove area in the study area (km²)\n\n\n\n\nCherrington et al. (2020)\n30 m\n16.9\n\n\nCissell et al. (2021)\n10 m\n23.2\n\n\nGlobal Mangrove Watch (Bunting et al. 2022)\n10 m\n22.1\n\n\nGlobal Mangrove Watch, 2025 release\n10 m\n18.3\n\n\nThis study, image-based (2025)\n10 m\n24.6\n\n\nThis study, co-produced (2025)\n10 m\n12.8\n\n\n\nThe study attributes most of the gap to adjacent vegetation being counted as mangrove in coarser or less locally informed products, especially around transitional vegetation, small mangrove-ringed ponds, and patchy stands. For comparison, the six individual scenes in the co-produced workflow averaged 14.3 ± 1 km² before they were combined. Most of the mapped mangrove lies along the lagoon’s western shore, especially in the lower lagoon and around the main creeks. The Placencia Peninsula side has narrower, more fragmented stands."
-  },
-  {
-    "objectID": "satellite-mapping.html#limits",
-    "href": "satellite-mapping.html#limits",
-    "title": "Satellite Mapping",
-    "section": "Limits",
-    "text": "Limits\nSentinel-2’s broad spectral bands and 10–20 m pixels can’t reliably tell mangrove species apart. Species composition on this site therefore comes from the field measurements, not from the satellite map."
+    "text": "Classification\nEach scene was classified pixel by pixel as mangrove or non-mangrove with a support vector machine (radial-basis-function kernel). The six results were then combined: a pixel counts as mangrove only if at least four of the six scenes classified it that way.\nThe model was trained on 86 presence and 141 absence points."
   },
   {
     "objectID": "satellite-mapping.html#from-extent-polygons-to-the-sites-map",
